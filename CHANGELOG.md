@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.5.5
+
+### Patch Changes
+
+- 9f2196b: Clients built on the `openai` package (OpenAI, Grok text, OpenRouter, LM Studio, vLLM, llama.cpp and other OpenAI-compatible servers) no longer follow redirects, which would have carried prompts and images to an origin the host check never saw; a redirect is now an error naming the origin it pointed to. They also send their own `Authorization` header, so `OPENAI_CUSTOM_HEADERS` in the environment can no longer replace the key passed in.
+
 ## 0.5.4
 
 ### Patch Changes
